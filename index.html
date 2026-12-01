@@ -31,14 +31,14 @@
                 } else {
                     ++dokupienia
                     $("#dokupienia").text("Do kupienia: " + dokupienia + " kupione: " + kupione)
-                    $("#lista").append("<li><span class='produkt'>" + nazwa + " - " + ilosc + " szt. </span> <button id='usun'> Usun </button> </li>")
+                    $("#lista").append("<li class='mb-2 fs-5'><span class='produkt'>" + nazwa + " - " + ilosc + " szt. </span> <button class='btn btn-primary rounded-pill' id='usun'> Usun </button> </li>")
                     $("#komunikat").text("")
                     $("#informacja").hide()
                 }
 
             })
             $(document).on("click", "#usun", function () {
-                if($(this).siblings(".produkt").hasClass("kupiony")){
+                if ($(this).siblings(".produkt").hasClass("kupiony")) {
                     --kupione;
                 } else {
                     --dokupienia;
@@ -46,16 +46,15 @@
                 $("#dokupienia").text("Do kupienia: " + dokupienia + " kupione: " + kupione)
                 $(this).parent().remove()
                 dlugosclisty = 0;
-                $("li").each(function(){
+                $("li").each(function () {
                     dlugosclisty++;
                 })
-                if(dlugosclisty == 0){
+                if (dlugosclisty == 0) {
                     $("#informacja").show()
                 }
             })
             $(document).on("click", ".produkt", function () {
                 $(this).toggleClass("kupiony")
-                console.log("dgdfg")
                 if ($(this).hasClass("kupiony")) {
                     ++kupione;
                     --dokupienia;
@@ -66,38 +65,71 @@
                     $("#dokupienia").text("Do kupienia: " + dokupienia + " kupione: " + kupione)
                 }
             })
-            $(document).on("click", "#usunkupione", function() {
+            $(document).on("click", "#usunkupione", function () {
                 let ilosckupionych = 0
-                $(".kupiony").each(function(){
+                $(".kupiony").each(function () {
                     ilosckupionych++
                 })
                 kupione = kupione - ilosckupionych
                 $(".kupiony").parent().remove()
                 $("#dokupienia").text("Do kupienia: " + dokupienia + " kupione: " + kupione)
                 dlugosclisty = 0;
-                $("li").each(function(){
+                $("li").each(function () {
                     dlugosclisty++;
                 })
-                if(dlugosclisty == 0){
+                if (dlugosclisty == 0) {
                     $("#informacja").show()
                 }
             })
         })
     </script>
+    <style>
+        .strona{
+            margin-top: 10%;
+            width: 50%;
+        }
+    </style>
 </head>
-<body>
-    <form id="formularz">
-        <input type="text" id="polenazwa">
-        <input type="number" id="poleilosc">
-        <button id="dodaj">Dodaj</button>
-        <p id="kupione"></p>
-        <p id="dokupienia"></p>
-        <p id="komunikat"></p>
-    </form>
-    <button id="usunkupione">Usuń kupione</button>
-    <ul id="lista">
-        <p id="informacja">Lista jest pusta</p>
-    </ul>
+
+<body class="bg-black">
+    <div class="container strona border-2 bg-dark">
+        <div class="row bg-dark text-center text-primary">
+            <h1>Lista Zakupów</h1>
+        </div>
+        <div class="row bg-black text-white">
+            <div class="col-7 bg-dark m-3 p-3" >
+                    <form class="row" id="formularz">
+                        <div class="col text-center">
+                            <label class="text text-primary">Nazwa Produktu</label><br>
+                            <input class="bg-black rounded-pill text-light border-2 border-primary" type="text"
+                                id="polenazwa">
+                        </div>
+                        <div class="col text-center">
+                            <label class="text text-primary">Ilość produktów</label><br>
+                            <input class="bg-black rounded-pill text-light border-2 border-primary" type="number"
+                                id="poleilosc">
+                        </div>
+                        <div class="col text-center">
+                            <button class="btn btn-primary rounded-pill m-3" id="dodaj">Dodaj</button>
+                            <button class="btn btn-primary rounded-pill m-3" id="usunkupione">Usuń kupione</button>
+                        </div>
+                    </form>
+                <div class="row">
+                    <p class="fs-5" id="kupione"></p><br>
+                    <p class="fs-5" id="dokupienia"></p>
+                    <p class="fs-4" id="komunikat"></p>
+                </div>
+            </div>
+            <div class="col-4 bg-dark m-3 p-3">
+                <ul id="lista">
+                    <p class=" text-primary fs-3 mt-3" id="informacja">Lista jest pusta</p>
+                </ul>
+            </div>
+            <div class="row bg-dark text-dark">
+                <h1>ŁKS</h1>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
