@@ -34,6 +34,7 @@
                     $("#lista").append("<li class='mb-2 fs-5'><span class='produkt'>" + nazwa + " - " + ilosc + " szt. </span> <button class='btn btn-primary rounded-pill' id='usun'> Usun </button> </li>")
                     $("#komunikat").text("")
                     $("#informacja").hide()
+                    $("#dokupienia").show()
                 }
 
             })
@@ -51,6 +52,7 @@
                 })
                 if (dlugosclisty == 0) {
                     $("#informacja").show()
+                    $("#dokupienia").hide()
                 }
             })
             $(document).on("click", ".produkt", function () {
@@ -69,6 +71,7 @@
                 let ilosckupionych = 0
                 $(".kupiony").each(function () {
                     ilosckupionych++
+
                 })
                 kupione = kupione - ilosckupionych
                 $(".kupiony").parent().remove()
@@ -79,57 +82,63 @@
                 })
                 if (dlugosclisty == 0) {
                     $("#informacja").show()
+                    $("#dokupienia").hide()
                 }
             })
         })
     </script>
     <style>
-        .strona{
+        .strona {
             margin-top: 10%;
             width: 50%;
+        }
+        #dokupienia {
+            display: none;
         }
     </style>
 </head>
 
 <body class="bg-black">
-    <div class="container strona border-2 bg-dark">
+    <div class="container strona border border-primary">
         <div class="row bg-dark text-center text-primary">
             <h1>Lista Zakupów</h1>
         </div>
         <div class="row bg-black text-white">
-            <div class="col-7 bg-dark m-3 p-3" >
-                    <form class="row" id="formularz">
-                        <div class="col text-center">
-                            <label class="text text-primary">Nazwa Produktu</label><br>
-                            <input class="bg-black rounded-pill text-light border-2 border-primary" type="text"
-                                id="polenazwa">
-                        </div>
-                        <div class="col text-center">
-                            <label class="text text-primary">Ilość produktów</label><br>
-                            <input class="bg-black rounded-pill text-light border-2 border-primary" type="number"
-                                id="poleilosc">
-                        </div>
-                        <div class="col text-center">
-                            <button class="btn btn-primary rounded-pill m-3" id="dodaj">Dodaj</button>
-                            <button class="btn btn-primary rounded-pill m-3" id="usunkupione">Usuń kupione</button>
-                        </div>
-                    </form>
+            <div class="col-7 bg-dark m-3 p-3">
+                <form class="row" id="formularz">
+                    <div class="col text-center">
+                        <label class="text text-primary">Nazwa Produktu</label><br>
+                        <input class="bg-black rounded-pill text-light border-2 border-primary" type="text"
+                            id="polenazwa">
+                    </div>
+                    <div class="col text-center">
+                        <label class="text text-primary">Ilość produktów</label><br>
+                        <input class="bg-black rounded-pill text-light border-2 border-primary" type="number"
+                            id="poleilosc">
+                    </div>
+                    <div class="col text-center">
+                        <button class="btn btn-primary rounded-pill m-3" id="dodaj">Dodaj</button>
+                        <button class="btn btn-primary rounded-pill m-3" id="usunkupione" type="button">Usuń kupione</button>
+                    </div>
+                </form>
                 <div class="row">
                     <p class="fs-5" id="kupione"></p><br>
                     <p class="fs-5" id="dokupienia"></p>
                     <p class="fs-4" id="komunikat"></p>
                 </div>
             </div>
-            <div class="col-4 bg-dark m-3 p-3">
+            <div class="col-4 bg-dark m-3 p-3 text-center">
+                <p class=" text-primary fs-3 mt-3" id="informacja">Lista jest pusta</p>
                 <ul id="lista">
-                    <p class=" text-primary fs-3 mt-3" id="informacja">Lista jest pusta</p>
+
                 </ul>
             </div>
-            <div class="row bg-dark text-dark">
-                <h1>ŁKS</h1>
-            </div>
+        </div>
+        <div class="row bg-dark text-dark text-center ">
+            <h1>ŁKS</h1>
         </div>
     </div>
+
 </body>
 
 </html>
